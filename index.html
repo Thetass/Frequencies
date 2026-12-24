@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141414">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="Frequencies music player for your own music collection.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Frequencies  ·  Music Player</title>
+</head>
+<body>
+  <header id="header">
+    <div class="bar-title">
+      <button type="button" id="back" class="chrome" hidden>‹  ALBUM FLOW</button>
+      <span class="logo">◢</span><b>FREQUENCIES</b><small>/  MUSIC PLAYER</small>
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search music" autocomplete="off"></label>
+    </div>
+    <nav class="bar-buttons">
+      <button type="button" class="chrome" id="shuffle-all">⤨  SHUFFLE ALL</button>
+      <button type="button" class="chrome accent" id="add-music">＋ MUSIC</button>
+      <button type="button" class="chrome" id="add-folder">▣ FOLDER</button>
+      <button type="button" class="chrome" id="style-button">STYLE ▾</button>
+      <button type="button" class="chrome" id="lyrics-button">LYRICS</button>
+      <button type="button" class="chrome" id="tools-button">TOOLS ▾</button>
+    </nav>
+  </header>
+  <main id="view"></main>
+  <footer id="player">
+    <div id="trim"></div>
+    <div class="player-top">
+      <button type="button" id="lcd" aria-label="Toggle remaining time">
+        <span id="lcd-state" class="paused"></span>
+        <span class="lcd-text"><span class="marquee" id="lcd-title"><span>Choose an album</span></span><span class="marquee" id="lcd-artist"><span>Your music library</span></span></span>
+        <span class="lcd-time"><b id="lcd-time">0:00</b><small id="lcd-total">/ 0:00</small></span>
+      </button>
+    </div>
+    <div class="player-controls">
+      <button type="button" class="chrome small" id="now-button">NOW PLAYING  ↗</button>
+      <div class="orbs">
+        <button type="button" class="orb" id="shuffle" aria-label="Shuffle">⤨</button>
+        <button type="button" class="orb" id="prev" aria-label="Previous"><i class="i-prev"></i></button>
+        <button type="button" class="orb big" id="play" aria-label="Play"><i class="i-play"></i></button>
+        <button type="button" class="orb" id="next" aria-label="Next"><i class="i-next"></i></button>
+      </div>
+      <canvas id="vis" width="300" height="92" aria-label="Visualizer" hidden></canvas>
+    </div>
+    <input type="range" class="chrome-slider" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+    <div class="volume" id="volume-row"><span>VOL</span><input type="range" class="chrome-slider" id="volume" min="0" max="100" value="75" aria-label="Volume"></div>
+  </footer>
+  <input id="file-input" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg,.opus,.aif,.aiff,.lrc" multiple hidden>
+  <input id="folder-input" type="file" webkitdirectory multiple hidden>
+  <input id="lyrics-input" type="file" accept=".lrc,.txt,text/plain" hidden>
+  <input id="cover-input" type="file" accept="image/*" hidden>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="tags.js"></script>
+  <script src="flow.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

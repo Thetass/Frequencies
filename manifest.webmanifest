@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Frequencies CD Player",
+  "short_name": "Frequencies",
+  "description": "A brushed-metal personal CD player for your music collection.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  
+  "background_color": "#080909",
+  "theme_color": "#141414",
+  "icons": [
+    {"src": "icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
